@@ -1,6 +1,6 @@
 # RoutePilot
 
-[![Verify on Linux and macOS](https://github.com/alman002/RoutePilot/actions/workflows/ci.yml/badge.svg)](https://github.com/alman002/RoutePilot/actions/workflows/ci.yml)
+[![Verify on Linux](https://github.com/alman002/RoutePilot/actions/workflows/ci.yml/badge.svg)](https://github.com/alman002/RoutePilot/actions/workflows/ci.yml)
 
 **Can a cart learn the shortest delivery route from rewards alone?** Train a tabular controller on a small warehouse, follow each decision, then put a shelf in its way and train again. Designed for learning how reinforcement learning behaves, not for controlling hardware.
 
@@ -61,7 +61,7 @@ diff results/benchmark.json /tmp/routepilot.json
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-CI repeats tests, benchmark verification, a fresh launch and artifact upload on Linux and macOS. Optional browser regression and real screenshot: install Playwright in a development environment (`python -m pip install playwright && python -m playwright install chromium`); with the app running, execute `python tools/visual_check.py --screenshot docs/studio.png`. The script steps through an actual trained replay, switches policies, modifies a shelf, retrains and checks a mobile viewport. A system Chromium binary can be selected via `CHROMIUM_PATH`.
+CI repeats tests, benchmark verification, a fresh launch and artifact upload on Linux. Hosted macOS verification is available as an opt-in manual Actions run; the initial hosted macOS job stayed in the runner queue, so it is not required for ordinary pushes. Independently, the native Apple Silicon fresh-clone launch and all 18 tests passed on Python 3.14.11, and the full benchmark JSON matched the Linux result byte for byte. Optional browser regression and real screenshot: install Playwright in a development environment (`python -m pip install playwright && python -m playwright install chromium`); with the app running, execute `python tools/visual_check.py --screenshot docs/studio.png`. The script steps through an actual trained replay, switches policies, modifies a shelf, retrains and checks a mobile viewport. A system Chromium binary can be selected via `CHROMIUM_PATH`.
 
 | File | What to investigate |
 | --- | --- |
